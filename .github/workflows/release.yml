@@ -27,15 +27,15 @@ jobs:
       published: ${{ steps.changesets.outputs.published }}
     steps:
       - name: ⬇️ Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: ⎔ Setup node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 18
 
       - name: 🟧 Setup pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 8
           run_install: |
@@ -54,7 +54,7 @@ jobs:
         # publish to npm & github packages.
       - name: 🚀 PR / Publish
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
         with:
           version: pnpm run changeset:version
           commit: "chore: Update version for release"
@@ -72,12 +72,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: ⬇️ Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: 📝 Comment on issues
-        uses: remix-run/release-comment-action@v0.4.1
+        uses: remix-run/release-comment-action@a30a8b833fbed247f079f065c093f48b47f16c03 # v0.5.1
         with:
           DIRECTORY_TO_CHECK: "./packages"
           PACKAGE_NAME: "@mcansh/remix-web-vitals"
